@@ -1,5 +1,6 @@
 import { YoutubeTranscript } from "youtube-transcript";
 import { TranscriptParams, SearchTranscriptParams } from '../types.js';
+import { withApifyFallback } from './apify-fallback.js';
 
 /**
  * Service for interacting with YouTube video transcripts
@@ -28,7 +29,7 @@ export class TranscriptService {
     try {
       this.initialize();
       
-      const transcript = await YoutubeTranscript.fetchTranscript(videoId, { lang: language });
+      const transcript = await withApifyFallback(videoId, language, () => YoutubeTranscript.fetchTranscript(videoId, { lang: language }));
       
       return {
         videoId,
@@ -51,7 +52,7 @@ export class TranscriptService {
     try {
       this.initialize();
       
-      const transcript = await YoutubeTranscript.fetchTranscript(videoId, { lang: language });
+      const transcript = await withApifyFallback(videoId, language, () => YoutubeTranscript.fetchTranscript(videoId, { lang: language }));
 
       // Search through transcript for the query
       const matches = transcript.filter(item => 
@@ -79,7 +80,7 @@ export class TranscriptService {
     try {
       this.initialize();
       
-      const transcript = await YoutubeTranscript.fetchTranscript(videoId, { lang: language });
+      const transcript = await withApifyFallback(videoId, language, () => YoutubeTranscript.fetchTranscript(videoId, { lang: language }));
 
       // Format timestamps in human-readable format
       const timestampedTranscript = transcript.map(item => {

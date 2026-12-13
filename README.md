@@ -150,6 +150,7 @@ Set the following environment variables:
 * `YOUTUBE_API_KEY2`: Secondary fallback API key
 * `YOUTUBE_API_KEY3`: Third fallback API key
 * `YOUTUBE_TRANSCRIPT_LANG`: Default language for transcripts (optional, defaults to 'en')
+* `APIFY_TOKEN`: Optional. When YouTube refuses a transcript request, which is common from cloud and datacenter IPs, the request is retried once through a hosted transcript Actor on [Apify](https://apify.com/stonebridgeapi/youtube-transcript-api), billed to this token: about $0.002 per transcript, and videos without captions aren't charged. Apify's free plan includes $5 of usage each month. Without it, nothing changes.
 
 At least one of `YOUTUBE_API_KEY`, `YOUTUBE_API_KEY2`, or `YOUTUBE_API_KEY3` must be set. When a request fails because a key has exhausted its quota, the server retries the same request with the next configured key.
 
